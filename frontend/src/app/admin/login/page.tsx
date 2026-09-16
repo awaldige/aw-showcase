@@ -7,8 +7,7 @@ import Link from "next/link";
 const USUARIO_PADRAO = "admin";
 const SENHA_PADRAO = "1234";
 
-const CHAVE_USUARIO = "aw_admin_usuario";
-const CHAVE_SENHA = "aw_admin_senha";
+const CHAVE_AUTH = "aw_admin_auth";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -27,21 +26,11 @@ export default function AdminLoginPage() {
     const usuarioDigitado = usuario.trim();
     const senhaDigitada = senha.trim();
 
-    // Recupera usuário personalizado.
-    // Se ainda não existir, utiliza "admin".
-    const usuarioSalvo =
-      localStorage.getItem(CHAVE_USUARIO) || USUARIO_PADRAO;
-
-    // Recupera senha personalizada.
-    // Se ainda não existir, utiliza "1234".
-    const senhaSalva =
-      localStorage.getItem(CHAVE_SENHA) || SENHA_PADRAO;
-
     if (
-      usuarioDigitado === usuarioSalvo &&
-      senhaDigitada === senhaSalva
+      usuarioDigitado === USUARIO_PADRAO &&
+      senhaDigitada === SENHA_PADRAO
     ) {
-      sessionStorage.setItem("aw_admin_auth", "true");
+      sessionStorage.setItem(CHAVE_AUTH, "true");
 
       router.push("/admin");
       return;
@@ -52,34 +41,31 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-6">
+    <main className="min-h-screen bg-[#faf8f5] text-[#1f1d1a] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
+        <div className="bg-white border border-[#e8e1d8] rounded-2xl p-8 shadow-sm">
+          <div className="text-center mb-8">
+            <Link
+              href="/"
+              className="inline-block text-2xl font-semibold tracking-[0.25em]"
+            >
+              AW
+            </Link>
 
-        {/* Logo / Marca */}
-        <div className="mb-8 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-            AW Showcase
-          </p>
+            <h1 className="mt-6 text-2xl font-semibold">
+              Área Administrativa
+            </h1>
 
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-950">
-            Área administrativa
-          </h1>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Entre para gerenciar sua vitrine.
-          </p>
-        </div>
-
-        {/* Card */}
-        <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
+            <p className="mt-2 text-sm text-gray-500">
+              Entre com suas credenciais para continuar.
+            </p>
+          </div>
 
           <form onSubmit={handleLogin} className="space-y-5">
-
-            {/* Usuário */}
             <div>
               <label
                 htmlFor="usuario"
-                className="mb-2 block text-sm font-medium text-gray-700"
+                className="block text-sm font-medium mb-2"
               >
                 Usuário
               </label>
@@ -88,35 +74,18 @@ export default function AdminLoginPage() {
                 id="usuario"
                 type="text"
                 value={usuario}
-                onChange={(event) => setUsuario(event.target.value)}
+                onChange={(e) => setUsuario(e.target.value)}
                 placeholder="Digite seu usuário"
                 autoComplete="username"
-                className="
-                  w-full
-                  rounded-xl
-                  border
-                  border-gray-300
-                  bg-white
-                  px-4
-                  py-3
-                  text-sm
-                  text-gray-900
-                  outline-none
-                  transition
-                  placeholder:text-gray-400
-                  focus:border-gray-950
-                  focus:ring-2
-                  focus:ring-gray-950/10
-                "
                 required
+                className="w-full rounded-lg border border-[#e8e1d8] px-4 py-3 outline-none focus:border-[#8c7355]"
               />
             </div>
 
-            {/* Senha */}
             <div>
               <label
                 htmlFor="senha"
-                className="mb-2 block text-sm font-medium text-gray-700"
+                className="block text-sm font-medium mb-2"
               >
                 Senha
               </label>
@@ -125,95 +94,35 @@ export default function AdminLoginPage() {
                 id="senha"
                 type="password"
                 value={senha}
-                onChange={(event) => setSenha(event.target.value)}
+                onChange={(e) => setSenha(e.target.value)}
                 placeholder="Digite sua senha"
                 autoComplete="current-password"
-                className="
-                  w-full
-                  rounded-xl
-                  border
-                  border-gray-300
-                  bg-white
-                  px-4
-                  py-3
-                  text-sm
-                  text-gray-900
-                  outline-none
-                  transition
-                  placeholder:text-gray-400
-                  focus:border-gray-950
-                  focus:ring-2
-                  focus:ring-gray-950/10
-                "
                 required
+                className="w-full rounded-lg border border-[#e8e1d8] px-4 py-3 outline-none focus:border-[#8c7355]"
               />
             </div>
 
-            {/* Erro */}
             {erro && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-                <p className="text-sm font-medium text-red-600">
-                  {erro}
-                </p>
+              <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">
+                {erro}
               </div>
             )}
 
-            {/* Entrar */}
             <button
               type="submit"
               disabled={carregando}
-              className="
-                w-full
-                rounded-xl
-                bg-gray-950
-                px-5
-                py-3.5
-                text-sm
-                font-semibold
-                text-white
-                transition
-                hover:bg-gray-800
-                disabled:cursor-not-allowed
-                disabled:opacity-60
-              "
+              className="w-full rounded-lg bg-[#1f1d1a] text-white py-3 font-medium transition hover:bg-[#8c7355] disabled:opacity-50"
             >
               {carregando ? "Entrando..." : "Entrar"}
             </button>
           </form>
 
-          {/* Esqueci minha senha */}
-          <div className="mt-6 text-center">
-            <Link
-              href="/admin/esqueci-senha"
-              className="
-                text-sm
-                font-medium
-                text-gray-500
-                transition
-                hover:text-gray-950
-              "
-            >
-              Esqueci minha senha
+          <div className="mt-6 text-center text-sm text-gray-500">
+            <Link href="/" className="hover:text-[#8c7355]">
+              Voltar para o site
             </Link>
           </div>
         </div>
-
-        {/* Voltar */}
-        <div className="mt-6 text-center">
-          <Link
-            href="/"
-            className="
-              text-sm
-              font-medium
-              text-gray-500
-              transition
-              hover:text-gray-950
-            "
-          >
-            ← Voltar para a vitrine
-          </Link>
-        </div>
-
       </div>
     </main>
   );

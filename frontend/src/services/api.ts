@@ -1,4 +1,7 @@
-﻿const API_URL = "https://aw-showcase-api.onrender.com/api";
+﻿
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:3001/api";
 
 // =========================
 // LISTAR PRODUTOS
@@ -15,6 +18,7 @@ export async function getProdutos() {
     console.error("ERRO AO BUSCAR PRODUTOS:", {
       status: response.status,
       resposta: texto,
+      url: `${API_URL}/produtos`,
     });
 
     throw new Error(
@@ -80,6 +84,7 @@ export async function getCategorias() {
     console.error("ERRO AO BUSCAR CATEGORIAS:", {
       status: response.status,
       resposta: texto,
+      url: `${API_URL}/categorias`,
     });
 
     throw new Error(
@@ -210,3 +215,4 @@ export async function atualizarProduto(
 
   return data;
 }
+
