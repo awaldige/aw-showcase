@@ -1,4 +1,4 @@
-
+﻿
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
@@ -6,6 +6,7 @@ const path = require("path");
 const statusRoutes = require("./routes/status.routes");
 const categoriaRoutes = require("./routes/categoria.routes");
 const produtoRoutes = require("./routes/produto.routes");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 
@@ -20,7 +21,7 @@ app.use(express.json());
 // backend/uploads
 const uploadsPath = path.join(process.cwd(), "uploads");
 
-console.log("📁 Pasta de uploads:", uploadsPath);
+console.log("ðŸ“ Pasta de uploads:", uploadsPath);
 
 // Permite acessar:
 // http://localhost:3001/uploads/nome-da-imagem.jpg
@@ -31,8 +32,10 @@ app.use("/uploads", express.static(uploadsPath));
 // =====================================================
 
 app.use("/api", statusRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/categorias", categoriaRoutes);
 app.use("/api/produtos", produtoRoutes);
 
 module.exports = app;
+
 

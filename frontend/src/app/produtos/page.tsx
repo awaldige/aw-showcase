@@ -1,8 +1,9 @@
-
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Header from "@/components/Header";
+import FiltroCategorias from "@/components/FiltroCategorias";
 
 interface Produto {
   id: number;
@@ -18,36 +19,18 @@ interface Produto {
   };
 }
 
-// =====================================================
-// URL DA API
-// =====================================================
-
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   "https://aw-showcase-api.onrender.com/api";
 
-// URL base do backend sem /api
 const BACKEND_URL = API_URL.replace(/\/api\/?$/, "");
 
-// =====================================================
-// CONVERTER IMAGEM PARA URL CORRETA
-// =====================================================
-
 function getImagemUrl(imagem?: string | null) {
-  if (!imagem) {
-    return null;
-  }
+  if (!imagem) return null;
 
   const nomeImagem = imagem.trim();
 
-  if (!nomeImagem) {
-    return null;
-  }
-
-  // ===================================================
-  // URL COMPLETA
-  // Cloudinary ou qualquer URL externa
-  // ===================================================
+  if (!nomeImagem) return null;
 
   if (
     nomeImagem.startsWith("http://") ||
@@ -56,20 +39,9 @@ function getImagemUrl(imagem?: string | null) {
     return nomeImagem;
   }
 
-  // ===================================================
-  // IMAGEM DO BACKEND
-  // Exemplo:
-  // /uploads/foto.jpg
-  // ===================================================
-
   if (nomeImagem.startsWith("/uploads/")) {
     return `${BACKEND_URL}${nomeImagem}`;
   }
-
-  // ===================================================
-  // IMAGENS LOCAIS ANTIGAS
-  // frontend/public/produtos/
-  // ===================================================
 
   const imagensLocais = [
     "brinco-dourado.jpg",
@@ -77,42 +49,23 @@ function getImagemUrl(imagem?: string | null) {
     "pulseira-delicada.jpg",
   ];
 
-  const nomeArquivo = nomeImagem
-    .replace(/^\/+/, "")
-    .toLowerCase();
+  const nomeArquivo = nomeImagem.replace(/^\/+/, "").toLowerCase();
 
   if (imagensLocais.includes(nomeArquivo)) {
     return `/produtos/${nomeArquivo}`;
   }
 
-  // ===================================================
-  // SE O BANCO RETORNAR /produtos/...
-  // ===================================================
-
   if (nomeImagem.startsWith("/produtos/")) {
     return nomeImagem;
   }
 
-  // ===================================================
-  // SE VIER SOMENTE O NOME DO ARQUIVO
-  // Compatibilidade com imagens antigas
-  // ===================================================
-
   return `${BACKEND_URL}/uploads/${nomeArquivo}`;
 }
-
-// =====================================================
-// PÁGINA
-// =====================================================
 
 export default function ProdutosPage() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
-
-  // ===================================================
-  // CARREGAR PRODUTOS
-  // ===================================================
 
   useEffect(() => {
     let ativo = true;
@@ -127,9 +80,7 @@ export default function ProdutosPage() {
         });
 
         if (!resposta.ok) {
-          throw new Error(
-            `Erro ao buscar produtos (${resposta.status})`
-          );
+          throw new Error(`Erro ao buscar produtos (${resposta.status})`);
         }
 
         const dados = await resposta.json();
@@ -142,16 +93,11 @@ export default function ProdutosPage() {
           setProdutos(dados);
         }
       } catch (error) {
-        console.error(
-          "ERRO AO CARREGAR PRODUTOS:",
-          error
-        );
+        console.error("ERRO AO CARREGAR PRODUTOS:", error);
 
         if (ativo) {
           setProdutos([]);
-          setErro(
-            "Não foi possível carregar os produtos."
-          );
+          setErro("Não foi possível carregar os produtos.");
         }
       } finally {
         if (ativo) {
@@ -167,321 +113,189 @@ export default function ProdutosPage() {
     };
   }, []);
 
-  // ===================================================
-  // BOTÃO VOLTAR
-  // ===================================================
+  const produtosNormalizados = produtos.map((produto) => ({
+    ...produto,
+    imagem: getImagemUrl(produto.imagem) ?? undefined,
+  }));
 
-  const BotaoVoltar = () => (
-    <Link
-      href="/"
-      className="
-        inline-flex
-        items-center
-        justify-center
-        rounded-full
-        border
-        border-gray-300
-        bg-white
-        px-5
-        py-2.5
-        text-sm
-        font-semibold
-        text-gray-800
-        transition
-        hover:border-gray-950
-        hover:bg-gray-50
-        hover:-translate-y-0.5
-      "
-    >
-      ← Voltar
-    </Link>
-  );
+  return (
+    <main className="min-h-screen bg-[#fbf9f5] text-[#352719]">
+      <Header />
 
-  // ===================================================
-  // CARREGANDO
-  // ===================================================
+      {/* APRESENTAÇÃO DO CATÁLOGO */}
+      <section className="relative overflow-hidden border-b border-[#e9dfd1] bg-[#f2ece2]">
+        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#d8c5a8]/50" />
+        <div className="absolute -right-12 -top-20 h-72 w-72 rounded-full border border-[#d8c5a8]/40" />
 
-  if (carregando) {
-    return (
-      <main className="min-h-screen bg-gray-50 px-6 py-10 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500">
-                AW Showcase
+        <div className="relative mx-auto grid max-w-[1440px] gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-16">
+          <div>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#a1845e]">
+              AW Showcase · Nossa coleção
+            </span>
+
+            <h1 className="mt-6 max-w-3xl font-serif text-5xl leading-[1.08] tracking-tight text-[#352719] sm:text-6xl lg:text-7xl">
+              Peças que revelam
+              <span className="block italic text-[#a1845e]">
+                sua essência.
               </span>
+            </h1>
 
-              <h1 className="mt-3 text-4xl font-bold tracking-tight text-gray-950">
-                Nossos Produtos
-              </h1>
+            <p className="mt-7 max-w-xl text-sm leading-7 text-[#806f5d] sm:text-base">
+              Descubra uma seleção especial de acessórios pensados
+              para valorizar sua personalidade e transformar os
+              detalhes em momentos únicos.
+            </p>
 
-              <p className="mt-2 text-gray-600">
-                Confira nossos produtos.
-              </p>
-            </div>
-
-            <BotaoVoltar />
+            <Link
+              href="#catalogo"
+              className="mt-9 inline-flex items-center gap-4 bg-[#352719] px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#59432e]"
+            >
+              Explorar coleção
+              <span aria-hidden="true" className="text-lg">→</span>
+            </Link>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((item) => (
+          <div className="hidden justify-end lg:flex">
+            <div className="relative flex h-[310px] w-[310px] items-center justify-center rounded-full border border-[#cbb695]">
+              <div className="flex h-[270px] w-[270px] items-center justify-center rounded-full border border-[#cbb695]/70">
+                <div className="text-center">
+                  <span className="block font-serif text-7xl text-[#a1845e]">
+                    AW
+                  </span>
+                  <span className="mt-3 block text-[9px] uppercase tracking-[0.35em] text-[#806f5d]">
+                    Acessórios & Estilo
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CATÁLOGO */}
+      <section
+        id="catalogo"
+        className="mx-auto max-w-[1440px] scroll-mt-28 px-6 py-16 sm:px-10 sm:py-20 lg:px-16"
+      >
+        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-[#e9dfd1] pb-8 sm:flex-row sm:items-end">
+          <div>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#a1845e]">
+              Escolha seus favoritos
+            </span>
+
+            <h2 className="mt-3 font-serif text-4xl text-[#352719] sm:text-5xl">
+              Nossa coleção
+            </h2>
+
+            <p className="mt-3 text-sm text-[#806f5d]">
+              Encontre o detalhe perfeito para o seu estilo.
+            </p>
+          </div>
+
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#806f5d] transition hover:text-[#b18a54]"
+          >
+            <span aria-hidden="true">←</span>
+            Página inicial
+          </Link>
+        </div>
+
+        {carregando ? (
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3, 6, 5, 4].map((item) => (
               <div
                 key={item}
-                className="
-                  overflow-hidden
-                  rounded-3xl
-                  border
-                  border-gray-200
-                  bg-white
-                  shadow-sm
-                "
+                className="overflow-hidden border border-[#eee6d8] bg-white"
               >
-                <div className="h-72 animate-pulse bg-gray-200" />
-
+                <div className="h-72 animate-pulse bg-[#eee8de] sm:h-80" />
                 <div className="space-y-4 p-6">
-                  <div className="h-3 w-20 animate-pulse rounded bg-gray-200" />
-
-                  <div className="h-6 w-3/4 animate-pulse rounded bg-gray-200" />
-
-                  <div className="h-4 w-full animate-pulse rounded bg-gray-200" />
-
-                  <div className="h-8 w-32 animate-pulse rounded bg-gray-200" />
+                  <div className="h-3 w-24 animate-pulse bg-[#eee8de]" />
+                  <div className="h-6 w-3/4 animate-pulse bg-[#eee8de]" />
+                  <div className="h-4 w-full animate-pulse bg-[#eee8de]" />
+                  <div className="h-8 w-32 animate-pulse bg-[#eee8de]" />
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </main>
-    );
-  }
-
-  // ===================================================
-  // ERRO
-  // ===================================================
-
-  if (erro) {
-    return (
-      <main className="min-h-screen bg-gray-50 px-6 py-10 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500">
-                AW Showcase
-              </span>
-
-              <h1 className="mt-3 text-4xl font-bold tracking-tight text-gray-950">
-                Nossos Produtos
-              </h1>
-
-              <p className="mt-2 text-gray-600">
-                Confira nossos produtos.
-              </p>
-            </div>
-
-            <BotaoVoltar />
-          </div>
-
-          <div className="rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-sm">
-            <p className="text-lg font-semibold text-gray-900">
-              Não foi possível carregar os produtos.
-            </p>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Verifique sua conexão e tente novamente.
-            </p>
-
+        ) : erro ? (
+          <div className="border border-[#e9dfd1] bg-white px-6 py-16 text-center">
+            <span className="font-serif text-4xl text-[#a1845e]">!</span>
+            <p className="mt-4 text-sm text-[#806f5d]">{erro}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="
-                mt-6
-                inline-flex
-                items-center
-                justify-center
-                rounded-full
-                bg-gray-950
-                px-6
-                py-3
-                text-sm
-                font-semibold
-                text-white
-                transition
-                hover:bg-gray-800
-              "
+              className="mt-6 bg-[#352719] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#59432e]"
             >
               Tentar novamente
             </button>
           </div>
-        </div>
-      </main>
-    );
-  }
+        ) : produtosNormalizados.length > 0 ? (
+          <>
+            <div className="mb-8 flex items-center justify-between">
+              <p className="text-xs uppercase tracking-[0.14em] text-[#9b8b78]">
+                Produtos disponíveis
+              </p>
+              <span className="text-xs text-[#806f5d]">
+                {produtosNormalizados.length}{" "}
+                {produtosNormalizados.length === 1 ? "produto" : "produtos"}
+              </span>
+            </div>
 
-  // ===================================================
-  // PÁGINA PRINCIPAL
-  // ===================================================
-
-  return (
-    <main className="min-h-screen bg-gray-50 px-6 py-10 sm:py-16">
-      <div className="mx-auto max-w-7xl">
-
-        {/* =================================================
-            CABEÇALHO
-        ================================================= */}
-
-        <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500">
-              AW Showcase
-            </span>
-
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-gray-950">
-              Nossos Produtos
-            </h1>
-
-            <p className="mt-2 text-gray-600">
-              Confira nossos produtos.
-            </p>
-          </div>
-
-          <BotaoVoltar />
-        </div>
-
-        {/* =================================================
-            PRODUTOS
-        ================================================= */}
-
-        {produtos.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {produtos.map((produto) => {
-              const imagemUrl = getImagemUrl(
-                produto.imagem
-              );
-
-              return (
-                <Link
-                  key={produto.id}
-                  href={`/produtos/${produto.id}`}
-                  className="
-                    group
-                    overflow-hidden
-                    rounded-3xl
-                    border
-                    border-gray-200
-                    bg-white
-                    shadow-sm
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:shadow-xl
-                  "
-                >
-                  {/* =================================================
-                      IMAGEM
-                  ================================================= */}
-
-                  <div className="relative h-72 overflow-hidden bg-gray-100">
-                    {imagemUrl ? (
-                      <img
-                        src={imagemUrl}
-                        alt={produto.nome}
-                        className="
-                          h-full
-                          w-full
-                          object-cover
-                          transition
-                          duration-500
-                          group-hover:scale-105
-                        "
-                        onError={() => {
-                          console.error(
-                            "ERRO AO CARREGAR IMAGEM:",
-                            {
-                              produto: produto.nome,
-                              imagemRecebida:
-                                produto.imagem,
-                              urlFinal: imagemUrl,
-                            }
-                          );
-                        }}
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-gray-400">
-                        Sem imagem
-                      </div>
-                    )}
-
-                    {/* =================================================
-                        DESTAQUE
-                    ================================================= */}
-
-                    {produto.destaque && (
-                      <span
-                        className="
-                          absolute
-                          left-4
-                          top-4
-                          rounded-full
-                          bg-gray-950
-                          px-3
-                          py-1.5
-                          text-xs
-                          font-semibold
-                          text-white
-                          shadow-sm
-                        "
-                      >
-                        ★ Destaque
-                      </span>
-                    )}
-                  </div>
-
-                  {/* =================================================
-                      INFORMAÇÕES
-                  ================================================= */}
-
-                  <div className="p-6">
-                    {produto.categoria && (
-                      <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                        {produto.categoria.nome}
-                      </span>
-                    )}
-
-                    <h2 className="mt-2 text-xl font-semibold text-gray-950">
-                      {produto.nome}
-                    </h2>
-
-                    {produto.descricao && (
-                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-600">
-                        {produto.descricao}
-                      </p>
-                    )}
-
-                    <p className="mt-5 text-2xl font-bold text-gray-950">
-                      {Number(
-                        produto.preco
-                      ).toLocaleString("pt-BR", {
-                        style: "currency",
-                        currency: "BRL",
-                      })}
-                    </p>
-
-                    <div className="mt-5 text-sm font-semibold text-gray-900 transition group-hover:translate-x-1">
-                      Ver detalhes →
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+            <FiltroCategorias produtos={produtosNormalizados} />
+          </>
         ) : (
-          <div className="rounded-3xl border border-dashed border-gray-300 bg-white p-12 text-center">
-            <p className="text-gray-500">
-              Nenhum produto disponível no momento.
+          <div className="border border-dashed border-[#d8c9b5] bg-white px-6 py-20 text-center">
+            <span className="font-serif text-4xl text-[#b99a6b]">AW</span>
+            <h3 className="mt-5 font-serif text-2xl text-[#352719]">
+              Uma coleção especial está chegando
+            </h3>
+            <p className="mt-3 text-sm text-[#806f5d]">
+              Nenhum produto disponível no momento. Volte em breve.
             </p>
+            <Link
+              href="/"
+              className="mt-7 inline-flex border border-[#352719] px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#352719] transition hover:bg-[#352719] hover:text-white"
+            >
+              Voltar ao início
+            </Link>
           </div>
         )}
-      </div>
+      </section>
+
+      {/* FAIXA INSTITUCIONAL */}
+      <section className="border-y border-[#e9dfd1] bg-[#f2ece2] px-6 py-14 sm:px-10">
+        <div className="mx-auto max-w-[1440px] text-center">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#a1845e]">
+            AW Showcase
+          </span>
+          <p className="mx-auto mt-4 max-w-2xl font-serif text-2xl leading-relaxed text-[#594630] sm:text-3xl">
+            "A beleza está nos detalhes que fazem você ser única."
+          </p>
+        </div>
+      </section>
+
+      {/* RODAPÉ */}
+      <footer className="bg-[#21180f] px-6 py-12 text-[#f5e9d6] sm:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <Link href="/" className="font-serif text-3xl tracking-[0.12em]">
+              AW SHOWCASE
+            </Link>
+            <p className="mt-3 text-[9px] uppercase tracking-[0.25em] text-[#bba98f]">
+              Acessórios & Estilo
+            </p>
+          </div>
+
+          <div className="text-sm text-[#c9baa5] md:text-right">
+            <p>© 2026 AW Showcase. Todos os direitos reservados.</p>
+            <p className="mt-2">
+              Desenvolvido por{" "}
+              <span className="font-semibold text-white">AW TECHNOLOGY</span>
+            </p>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

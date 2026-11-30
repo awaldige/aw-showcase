@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import ProdutoCard from "@/components/ProdutoCard";
@@ -61,8 +61,8 @@ export default function FiltroCategorias({
                 duration-300
                 ${
                   ativa
-                    ? "bg-black text-white shadow-md"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    ? "bg-[#352719] text-white shadow-[0_6px_18px_rgba(53,39,25,0.18)]"
+                    : "border border-[#eee6d8] bg-[#f7f3ec] text-[#6f5941] hover:border-[#c9ad82] hover:bg-[#efe5d5]"
                 }
               `}
             >

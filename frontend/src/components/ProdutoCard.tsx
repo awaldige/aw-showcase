@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { gerarLinkWhatsApp } from "@/utils/whatsapp";
+import DemoContactButton from "@/components/DemoContactButton";
 
 interface ProdutoCardProps {
   produto: {
@@ -149,38 +149,27 @@ export default function ProdutoCard({
   console.log("IMAGEM RECEBIDA:", produto.imagem);
   console.log("URL FINAL:", imagemProduto);
   console.log("=================================");
-
-  // =====================================================
-  // WHATSAPP
-  // =====================================================
-
-  const mensagemWhatsApp =
-    `Olá! Tenho interesse no produto "${produto.nome}", ` +
-    `no valor de ${precoFormatado}.`;
-
-  const linkWhatsApp = gerarLinkWhatsApp(mensagemWhatsApp);
-
-  return (
+return (
     <article
       className="
         group
         overflow-hidden
-        rounded-3xl
+        rounded-2xl
         border
-        border-gray-200
+        border-[#eee6d8]
         bg-white
-        shadow-sm
+        shadow-[0_8px_30px_rgba(53,39,25,0.06)]
         transition-all
         duration-300
         hover:-translate-y-1
-        hover:shadow-xl
+        hover:shadow-[0_18px_40px_rgba(53,39,25,0.14)]
       "
     >
       {/* =====================================================
           IMAGEM
       ===================================================== */}
 
-      <div className="relative h-72 w-full overflow-hidden bg-gray-100">
+      <div className="relative h-72 w-full overflow-hidden sm:h-80 bg-[#f7f3ec]">
         {imagemProduto ? (
           <img
             src={imagemProduto}
@@ -225,7 +214,7 @@ export default function ProdutoCard({
               items-center
               justify-center
               text-sm
-              text-gray-400
+              text-[#9b8b78]
             "
           >
             Sem imagem
@@ -248,8 +237,8 @@ export default function ProdutoCard({
                 font-semibold
                 uppercase
                 tracking-[0.12em]
-                text-gray-700
-                shadow-sm
+                text-[#6f5941]
+                shadow-[0_8px_30px_rgba(53,39,25,0.06)]
                 backdrop-blur
               "
             >
@@ -270,7 +259,7 @@ export default function ProdutoCard({
                 items-center
                 gap-1
                 rounded-full
-                bg-gray-950
+                bg-[#352719]
                 px-3
                 py-1.5
                 text-[11px]
@@ -278,7 +267,7 @@ export default function ProdutoCard({
                 uppercase
                 tracking-[0.08em]
                 text-white
-                shadow-sm
+                shadow-[0_8px_30px_rgba(53,39,25,0.06)]
               "
             >
               <span aria-hidden="true">
@@ -301,7 +290,7 @@ export default function ProdutoCard({
             text-xl
             font-semibold
             tracking-tight
-            text-gray-950
+            text-[#352719]
           "
         >
           {produto.nome}
@@ -314,7 +303,7 @@ export default function ProdutoCard({
               min-h-[48px]
               text-sm
               leading-6
-              text-gray-500
+              text-[#806f5d]
             "
           >
             {produto.descricao}
@@ -326,7 +315,7 @@ export default function ProdutoCard({
         =================================================== */}
 
         <div className="mt-6">
-          <span className="block text-xs text-gray-400">
+          <span className="block text-xs text-[#9b8b78]">
             A partir de
           </span>
 
@@ -337,7 +326,7 @@ export default function ProdutoCard({
               text-2xl
               font-bold
               tracking-tight
-              text-gray-950
+              text-[#352719]
             "
           >
             {precoFormatado}
@@ -360,7 +349,7 @@ export default function ProdutoCard({
               justify-center
               gap-2
               rounded-full
-              bg-gray-950
+              bg-[#352719]
               px-5
               py-3
               text-sm
@@ -368,7 +357,7 @@ export default function ProdutoCard({
               text-white
               transition-all
               duration-300
-              hover:bg-gray-800
+              hover:bg-[#59432e]
             "
           >
             Ver detalhes
@@ -387,10 +376,7 @@ export default function ProdutoCard({
 
           {/* WHATSAPP */}
 
-          <a
-            href={linkWhatsApp}
-            target="_blank"
-            rel="noopener noreferrer"
+          <DemoContactButton
             className="
               inline-flex
               w-full
@@ -399,7 +385,7 @@ export default function ProdutoCard({
               gap-2
               rounded-full
               border
-              border-gray-200
+              border-[#eee6d8]
               bg-white
               px-5
               py-3
@@ -410,7 +396,7 @@ export default function ProdutoCard({
               duration-300
               hover:border-[#25D366]
               hover:text-[#159447]
-              hover:shadow-sm
+              hover:shadow-[0_8px_30px_rgba(53,39,25,0.06)]
             "
           >
             <svg
@@ -426,9 +412,11 @@ export default function ProdutoCard({
             </svg>
 
             Tenho interesse
-          </a>
+          </DemoContactButton>
         </div>
       </div>
     </article>
   );
 }
+
+

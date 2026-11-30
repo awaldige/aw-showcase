@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { getProdutos, getCategorias } from "@/services/api";
 import ProdutoAcoes from "@/components/ProdutoAcoes";
@@ -16,273 +17,187 @@ export default async function AdminPage() {
 
   return (
     <AdminAuth>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#f8f6f1] text-[#34291f]">
 
-        {/* =========================
-            HEADER ADMIN
-        ========================== */}
+        {/* CABEÇALHO */}
 
-        <header className="border-b border-gray-200 bg-white">
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <header className="border-b border-[#e8dfd2] bg-[#fffefa]">
+          <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#a18a6c]">
                 AW Showcase
               </p>
 
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-gray-950">
+              <h1 className="mt-2 font-serif text-3xl text-[#392b20]">
                 Painel Administrativo
               </h1>
+
+              <p className="mt-1 text-xs text-[#918477]">
+                Gestão da sua vitrine
+              </p>
             </div>
 
-            {/* =========================
-                AÇÕES DO CABEÇALHO
-            ========================== */}
-
-            <div className="flex flex-wrap items-center gap-3">
-
-              {/* Ver vitrine */}
-
+            <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-gray-300
-                  bg-white
-                  px-5
-                  py-2.5
-                  text-sm
-                  font-semibold
-                  text-gray-800
-                  transition
-                  hover:border-gray-950
-                  hover:bg-gray-50
-                "
+                className="inline-flex items-center justify-center rounded-full border border-[#ded3c3] px-4 py-2.5 text-xs font-semibold text-[#594737] transition hover:border-[#987b57] hover:bg-[#f8f4ed]"
               >
                 ← Ver vitrine
               </Link>
 
-              {/* Alterar usuário */}
-
               <Link
                 href="/admin/alterar-usuario"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-gray-300
-                  bg-white
-                  px-5
-                  py-2.5
-                  text-sm
-                  font-semibold
-                  text-gray-800
-                  transition
-                  hover:border-gray-950
-                  hover:bg-gray-50
-                "
+                className="inline-flex items-center justify-center rounded-full border border-[#ded3c3] px-4 py-2.5 text-xs font-semibold text-[#594737] transition hover:border-[#987b57] hover:bg-[#f8f4ed]"
               >
-                👤 Alterar usuário
+                Alterar usuário
               </Link>
-
-              {/* Alterar senha */}
 
               <Link
                 href="/admin/alterar-senha"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-gray-300
-                  bg-white
-                  px-5
-                  py-2.5
-                  text-sm
-                  font-semibold
-                  text-gray-800
-                  transition
-                  hover:border-gray-950
-                  hover:bg-gray-50
-                "
+                className="inline-flex items-center justify-center rounded-full border border-[#ded3c3] px-4 py-2.5 text-xs font-semibold text-[#594737] transition hover:border-[#987b57] hover:bg-[#f8f4ed]"
               >
-                🔑 Alterar senha
+                Alterar senha
               </Link>
 
-              {/* Logout */}
-
               <AdminLogout />
-
             </div>
           </div>
         </header>
 
-        {/* =========================
-            CONTEÚDO
-        ========================== */}
+        {/* CONTEÚDO */}
 
-        <main className="mx-auto max-w-7xl px-6 py-10">
+        <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
 
-          {/* Título */}
+          {/* APRESENTAÇÃO */}
 
-          <div className="mb-8">
-
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-              Dashboard
-            </span>
-
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-950">
-              Visão geral
-            </h2>
-
-            <p className="mt-2 text-gray-600">
-              Gerencie os produtos e categorias da AW Showcase.
+          <section className="mb-10">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#a18a6c]">
+              Área de gerenciamento
             </p>
 
-          </div>
+            <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="font-serif text-3xl text-[#392b20] sm:text-4xl">
+                  Visão geral
+                </h2>
 
-          {/* =========================
-              CARDS
-          ========================== */}
+                <p className="mt-3 max-w-xl text-sm leading-7 text-[#817568]">
+                  Acompanhe seus produtos, organize sua coleção e
+                  mantenha sua vitrine sempre atualizada.
+                </p>
+              </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-            {/* Produtos */}
-
-            <div
-              className="
-                rounded-3xl
-                border
-                border-gray-200
-                bg-white
-                p-6
-                shadow-sm
-              "
-            >
-              <span className="text-sm font-medium text-gray-500">
-                Produtos
+              <span className="text-xs uppercase tracking-[0.18em] text-[#a18a6c]">
+                AW Showcase
               </span>
+            </div>
+          </section>
 
-              <p className="mt-3 text-4xl font-bold text-gray-950">
+          {/* INDICADORES */}
+
+          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+            <div className="rounded-3xl border border-[#e8dfd2] bg-[#fffefa] p-6 shadow-[0_8px_30px_rgba(72,54,35,0.035)]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8d7b68]">
+                  Produtos
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eee5] text-lg text-[#987b57]">
+                  ◇
+                </span>
+              </div>
+
+              <p className="mt-5 font-serif text-4xl text-[#493727]">
                 {produtos.length}
               </p>
 
-              <p className="mt-2 text-sm text-gray-500">
-                produtos cadastrados
+              <p className="mt-2 text-xs text-[#958779]">
+                Produtos cadastrados
               </p>
             </div>
 
-            {/* Categorias */}
+            <div className="rounded-3xl border border-[#e8dfd2] bg-[#fffefa] p-6 shadow-[0_8px_30px_rgba(72,54,35,0.035)]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8d7b68]">
+                  Categorias
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eee5] text-lg text-[#987b57]">
+                  ▦
+                </span>
+              </div>
 
-            <div
-              className="
-                rounded-3xl
-                border
-                border-gray-200
-                bg-white
-                p-6
-                shadow-sm
-              "
-            >
-              <span className="text-sm font-medium text-gray-500">
-                Categorias
-              </span>
-
-              <p className="mt-3 text-4xl font-bold text-gray-950">
+              <p className="mt-5 font-serif text-4xl text-[#493727]">
                 {categorias.length}
               </p>
 
-              <p className="mt-2 text-sm text-gray-500">
-                categorias cadastradas
+              <p className="mt-2 text-xs text-[#958779]">
+                Categorias cadastradas
               </p>
             </div>
 
-            {/* Destaques */}
+            <div className="rounded-3xl border border-[#e8dfd2] bg-[#fffefa] p-6 shadow-[0_8px_30px_rgba(72,54,35,0.035)] sm:col-span-2 lg:col-span-1">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8d7b68]">
+                  Destaques
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eee5] text-lg text-[#987b57]">
+                  ★
+                </span>
+              </div>
 
-            <div
-              className="
-                rounded-3xl
-                border
-                border-gray-200
-                bg-white
-                p-6
-                shadow-sm
-              "
-            >
-              <span className="text-sm font-medium text-gray-500">
-                Destaques
-              </span>
-
-              <p className="mt-3 text-4xl font-bold text-gray-950">
+              <p className="mt-5 font-serif text-4xl text-[#493727]">
                 {produtosDestaque.length}
               </p>
 
-              <p className="mt-2 text-sm text-gray-500">
-                produtos em destaque
+              <p className="mt-2 text-xs text-[#958779]">
+                Produtos em destaque
               </p>
             </div>
+          </section>
 
-          </div>
+          {/* GERENCIAMENTO DE PRODUTOS */}
 
-          {/* =========================
-              PRODUTOS
-          ========================== */}
+          <section className="mt-12">
 
-          <section className="mt-10">
-
-            <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-
-                <h3 className="text-xl font-bold text-gray-950">
-                  Produtos
-                </h3>
-
-                <p className="mt-1 text-sm text-gray-500">
-                  Gerencie os produtos da sua vitrine.
+                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#a18a6c]">
+                  Sua coleção
                 </p>
 
+                <h3 className="mt-2 font-serif text-2xl text-[#392b20]">
+                  Gerenciar produtos
+                </h3>
+
+                <p className="mt-2 text-sm text-[#817568]">
+                  Consulte e atualize os produtos da sua vitrine.
+                </p>
               </div>
 
               <Link
                 href="/admin/produtos/novo"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-gray-950
-                  px-6
-                  py-3
-                  text-sm
-                  font-semibold
-                  text-white
-                  transition
-                  hover:bg-gray-800
-                "
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#493727] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#604a35] hover:shadow-md"
               >
-                + Novo produto
+                <span className="text-lg leading-none">+</span>
+                Novo produto
               </Link>
-
             </div>
 
-            {/* =========================
-                LISTA
-            ========================== */}
+            <div className="overflow-hidden rounded-3xl border border-[#e8dfd2] bg-[#fffefa] shadow-[0_12px_40px_rgba(72,54,35,0.045)]">
 
-            <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+              <div className="flex flex-col gap-1 border-b border-[#eee7dc] bg-[#fbf9f5] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-sm font-semibold text-[#493727]">
+                  Produtos cadastrados
+                </span>
+
+                <span className="text-xs text-[#958779]">
+                  {produtos.length} {produtos.length === 1 ? "produto" : "produtos"}
+                </span>
+              </div>
 
               {produtos.length > 0 ? (
-
-                <div className="divide-y divide-gray-100">
-
+                <div className="divide-y divide-[#eee7dc]">
                   {produtos.map(
                     (produto: {
                       id: number;
@@ -293,7 +208,6 @@ export default async function AdminPage() {
                         nome: string;
                       };
                     }) => {
-
                       const precoFormatado = Number(
                         produto.preco
                       ).toLocaleString("pt-BR", {
@@ -304,120 +218,91 @@ export default async function AdminPage() {
                       return (
                         <div
                           key={produto.id}
-                          className="
-                            flex
-                            flex-col
-                            gap-4
-                            p-5
-                            transition
-                            hover:bg-gray-50
-                            sm:flex-row
-                            sm:items-center
-                            sm:justify-between
-                          "
+                          className="flex flex-col gap-4 px-5 py-5 transition hover:bg-[#fcfaf6] sm:flex-row sm:items-center sm:justify-between sm:px-6"
                         >
-
-                          {/* Produto */}
-
-                          <div>
-
+                          <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-
-                              <h4 className="font-semibold text-gray-950">
+                              <h4 className="font-semibold text-[#493727]">
                                 {produto.nome}
                               </h4>
 
                               {produto.destaque && (
-                                <span
-                                  className="
-                                    rounded-full
-                                    bg-gray-950
-                                    px-2.5
-                                    py-1
-                                    text-[10px]
-                                    font-semibold
-                                    uppercase
-                                    tracking-wide
-                                    text-white
-                                  "
-                                >
+                                <span className="inline-flex items-center gap-1 rounded-full border border-[#e4d4b9] bg-[#f8f2e7] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8b704b]">
                                   ★ Destaque
                                 </span>
                               )}
-
                             </div>
 
-                            <div className="mt-1 flex flex-wrap gap-3 text-sm text-gray-500">
-
+                            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#918477]">
                               <span>
-                                {produto.categoria?.nome ||
-                                  "Sem categoria"}
+                                {produto.categoria?.nome || "Sem categoria"}
                               </span>
 
-                              <span>•</span>
+                              <span className="text-[#c6b8a5]">•</span>
 
-                              <span>
+                              <span className="font-medium text-[#78634c]">
                                 {precoFormatado}
                               </span>
-
                             </div>
-
                           </div>
 
-                          {/* Ações */}
-
-                          <ProdutoAcoes
-                            produtoId={produto.id}
-                          />
-
+                          <div className="shrink-0">
+                            <ProdutoAcoes produtoId={produto.id} />
+                          </div>
                         </div>
                       );
                     }
                   )}
-
                 </div>
-
               ) : (
+                <div className="px-6 py-16 text-center">
+                  <span className="font-serif text-4xl text-[#b7a58e]">
+                    ◇
+                  </span>
 
-                <div className="p-12 text-center">
+                  <h4 className="mt-4 font-serif text-xl text-[#493727]">
+                    Sua coleção começa aqui
+                  </h4>
 
-                  <p className="text-gray-500">
-                    Nenhum produto cadastrado.
+                  <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#918477]">
+                    Ainda não há produtos cadastrados. Adicione o primeiro
+                    produto para começar a montar sua vitrine.
                   </p>
 
+                  <Link
+                    href="/admin/produtos/novo"
+                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#493727] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#604a35]"
+                  >
+                    Cadastrar primeiro produto
+                  </Link>
                 </div>
-
               )}
-
             </div>
-
           </section>
-
         </main>
 
-        {/* =========================
-            FOOTER
-        ========================== */}
+        {/* RODAPÉ */}
 
-        <footer className="border-t border-gray-200 bg-white px-6 py-6">
+        <footer className="mt-10 border-t border-[#e8dfd2] bg-[#f3efe7] px-5 py-8 sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <div>
+              <p className="font-serif text-lg tracking-[0.12em] text-[#594737]">
+                AW Showcase
+              </p>
 
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
+              <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#a18a6c]">
+                Painel Administrativo
+              </p>
+            </div>
 
-            <p className="text-sm text-gray-500">
-              AW Showcase — Painel Administrativo
-            </p>
-
-            <p className="text-sm text-gray-500">
+            <p className="text-xs text-[#958779]">
               Desenvolvido por{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-[#594737]">
                 AW TECHNOLOGY
               </span>
             </p>
-
           </div>
-
         </footer>
-
       </div>
     </AdminAuth>
   );

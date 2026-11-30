@@ -28,3 +28,8 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Backups locais
+*.bak
+*.backup
+*.backup.*

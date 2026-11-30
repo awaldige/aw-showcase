@@ -1,5 +1,4 @@
-
-const express = require("express");
+﻿const express = require("express");
 const router = express.Router();
 
 const {
@@ -11,20 +10,19 @@ const {
 } = require("../controllers/produto.controller");
 
 const upload = require("../config/upload");
+const autenticarAdmin = require("../middlewares/autenticarAdmin");
 
-// Listar produtos
+// Consultas administrativas protegidas
+router.get("/admin", autenticarAdmin, listarProdutos);
+router.get("/admin/:id", autenticarAdmin, buscarProdutoPorId);
+
+// Consultas públicas
 router.get("/", listarProdutos);
-
-// Buscar produto por ID
 router.get("/:id", buscarProdutoPorId);
 
-// Criar produto com imagem
-router.post("/", upload.single("imagem"), criarProduto);
-
-// Atualizar produto
-router.put("/:id", upload.single("imagem"), atualizarProduto);
-
-// Excluir produto
-router.delete("/:id", excluirProduto);
+// Operações exclusivas do administrador
+router.post("/", autenticarAdmin, upload.single("imagem"), criarProduto);
+router.put("/:id", autenticarAdmin, upload.single("imagem"), atualizarProduto);
+router.delete("/:id", autenticarAdmin, excluirProduto);
 
 module.exports = router;
