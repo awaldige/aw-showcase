@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -35,32 +36,16 @@ export default function EditarProdutoPage() {
 
   const id = params.id as string;
 
-  // =========================
-  // DADOS DO PRODUTO
-  // =========================
-
   const [nome, setNome] = useState("");
   const [descricao, setDescricao] = useState("");
   const [preco, setPreco] = useState("");
   const [categoriaId, setCategoriaId] = useState("");
 
-  // =========================
-  // STATUS
-  // =========================
-
   const [destaque, setDestaque] = useState(false);
   const [ativo, setAtivo] = useState(true);
 
-  // =========================
-  // IMAGEM
-  // =========================
-
   const [novaImagem, setNovaImagem] = useState<File | null>(null);
   const [imagemAtual, setImagemAtual] = useState("");
-
-  // =========================
-  // ESTADOS
-  // =========================
 
   const [categorias, setCategorias] = useState<Categoria[]>([]);
 
@@ -73,7 +58,6 @@ export default function EditarProdutoPage() {
   // =========================
   // CARREGAR PRODUTO
   // =========================
-
   useEffect(() => {
     async function carregarDados() {
       try {
@@ -92,12 +76,7 @@ export default function EditarProdutoPage() {
 
         const produtoData = produto as Produto;
 
-        // =========================
-        // DADOS
-        // =========================
-
         setNome(produtoData.nome || "");
-
         setDescricao(produtoData.descricao || "");
 
         const precoInicial = String(
@@ -105,10 +84,6 @@ export default function EditarProdutoPage() {
         ).replace(".", ",");
 
         setPreco(precoInicial);
-
-        // =========================
-        // CATEGORIA
-        // =========================
 
         setCategoriaId(
           String(
@@ -118,10 +93,6 @@ export default function EditarProdutoPage() {
           )
         );
 
-        // =========================
-        // STATUS
-        // =========================
-
         setDestaque(produtoData.destaque === true);
 
         setAtivo(
@@ -130,16 +101,7 @@ export default function EditarProdutoPage() {
             : produtoData.ativo === true
         );
 
-        // =========================
-        // IMAGEM
-        // =========================
-
         setImagemAtual(produtoData.imagem || "");
-
-        // =========================
-        // CATEGORIAS
-        // =========================
-
         setCategorias(categoriasData);
       } catch (error) {
         console.error(error);
@@ -162,7 +124,6 @@ export default function EditarProdutoPage() {
   // =========================
   // SALVAR ALTERAÇÕES
   // =========================
-
   async function handleSubmit(
     event: React.FormEvent<HTMLFormElement>
   ) {
@@ -173,10 +134,6 @@ export default function EditarProdutoPage() {
     setSucesso(false);
 
     try {
-      // =========================
-      // VALIDAR PREÇO
-      // =========================
-
       const precoNumerico = Number(
         preco.replace(",", ".")
       );
@@ -188,17 +145,9 @@ export default function EditarProdutoPage() {
         throw new Error("Informe um preço válido.");
       }
 
-      // =========================
-      // VALIDAR CATEGORIA
-      // =========================
-
       if (!categoriaId) {
         throw new Error("Selecione uma categoria.");
       }
-
-      // =========================
-      // ATUALIZAR
-      // =========================
 
       await atualizarProduto(
         id,
@@ -213,15 +162,8 @@ export default function EditarProdutoPage() {
         } as Parameters<typeof atualizarProduto>[1]
       );
 
-      setMensagem(
-        "Produto atualizado com sucesso!"
-      );
-
+      setMensagem("Produto atualizado com sucesso!");
       setSucesso(true);
-
-      // =========================
-      // VOLTAR PARA ADMIN
-      // =========================
 
       setTimeout(() => {
         router.push("/admin");
@@ -243,28 +185,29 @@ export default function EditarProdutoPage() {
   }
 
   // =========================
-  // CARREGANDO
+  // CARREGAMENTO
   // =========================
-
   if (carregando) {
     return (
-      <main className="min-h-screen bg-gray-50">
-        <header className="border-b border-gray-200 bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
+      <main className="min-h-screen bg-[#f8f5ef] text-[#49382d]">
+        <header className="border-b border-[#e9dfd1] bg-[#fffdf9]">
+          <div className="mx-auto max-w-7xl px-5 py-5 sm:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a68b68]">
               AW Showcase
             </p>
 
-            <h1 className="mt-1 text-2xl font-bold text-gray-950">
+            <h1 className="mt-1 text-2xl font-semibold">
               Editar produto
             </h1>
           </div>
         </header>
 
-        <section className="px-6 py-10">
-          <div className="mx-auto max-w-3xl rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-            <p className="text-gray-500">
-              Carregando produto...
+        <section className="px-5 py-12 sm:px-8">
+          <div className="mx-auto max-w-4xl rounded-3xl border border-[#e9dfd1] bg-[#fffdf9] p-10 text-center shadow-sm">
+            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-[#e5d9ca] border-t-[#806348]" />
+
+            <p className="mt-5 text-sm font-medium text-[#806348]">
+              Carregando dados do produto...
             </p>
           </div>
         </section>
@@ -275,634 +218,413 @@ export default function EditarProdutoPage() {
   // =========================
   // PÁGINA
   // =========================
-
   return (
-    <main className="min-h-screen bg-gray-50">
-
-      {/* =========================
-          HEADER
-      ========================== */}
-
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-
+    <main className="min-h-screen bg-[#f8f5ef] text-[#49382d]">
+      {/* HEADER */}
+      <header className="border-b border-[#e9dfd1] bg-[#fffdf9]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a68b68]">
               AW Showcase
             </p>
 
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-gray-950">
+            <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#49382d] sm:text-2xl">
               Editar produto
             </h1>
           </div>
 
           <Link
             href="/admin"
-            className="
-              inline-flex
-              items-center
-              justify-center
-              rounded-full
-              border
-              border-gray-300
-              bg-white
-              px-5
-              py-2.5
-              text-sm
-              font-semibold
-              text-gray-800
-              transition
-              hover:border-gray-950
-              hover:bg-gray-50
-            "
+            className="inline-flex items-center justify-center rounded-full border border-[#d8c8b4] bg-white px-5 py-2.5 text-sm font-semibold text-[#604a39] transition hover:border-[#9b7955] hover:bg-[#f8f3eb]"
           >
-            ← Voltar
+            ← Voltar ao painel
           </Link>
-
         </div>
       </header>
 
-      {/* =========================
-          CONTEÚDO
-      ========================== */}
-
-      <section className="px-6 py-10">
-
-        <div className="mx-auto max-w-3xl">
-
-          <div className="mb-8">
-
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-              Produtos
+      {/* CONTEÚDO */}
+      <section className="px-5 py-10 sm:px-8 sm:py-14">
+        <div className="mx-auto max-w-4xl">
+          {/* INTRODUÇÃO */}
+          <div className="mb-9">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a68b68]">
+              Gestão da vitrine
             </span>
 
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-950">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#49382d] sm:text-4xl">
               Editar produto
             </h2>
 
-            <p className="mt-2 text-gray-600">
-              Atualize os dados do produto da vitrine.
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#88796d] sm:text-base">
+              Atualize as informações, a apresentação e as
+              configurações do produto na vitrine.
             </p>
 
+            <div className="mt-6 h-px w-20 bg-[#b89a70]" />
           </div>
 
           <form
             onSubmit={handleSubmit}
-            className="
-              rounded-3xl
-              border
-              border-gray-200
-              bg-white
-              p-6
-              shadow-sm
-              sm:p-8
-            "
+            className="overflow-hidden rounded-3xl border border-[#e9dfd1] bg-[#fffdf9] shadow-[0_12px_45px_rgba(75,55,35,0.05)]"
           >
+            <div className="p-6 sm:p-9">
+              {/* INFORMAÇÕES */}
+              <div className="mb-6">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a68b68]">
+                  01 — Informações
+                </span>
 
-            {/* =========================
-                NOME
-            ========================== */}
+                <h3 className="mt-2 text-xl font-semibold text-[#49382d]">
+                  Dados do produto
+                </h3>
 
-            <div>
+                <p className="mt-1 text-sm text-[#918174]">
+                  Edite as informações principais da peça.
+                </p>
+              </div>
 
-              <label
-                htmlFor="nome"
-                className="text-sm font-semibold text-gray-900"
-              >
-                Nome do produto
-              </label>
-
-              <input
-                id="nome"
-                type="text"
-                value={nome}
-                onChange={(event) =>
-                  setNome(event.target.value)
-                }
-                required
-                className="
-                  mt-2
-                  w-full
-                  rounded-xl
-                  border
-                  border-gray-300
-                  px-4
-                  py-3
-                  text-sm
-                  outline-none
-                  transition
-                  focus:border-gray-950
-                  focus:ring-1
-                  focus:ring-gray-950
-                "
-              />
-
-            </div>
-
-            {/* =========================
-                DESCRIÇÃO
-            ========================== */}
-
-            <div className="mt-6">
-
-              <label
-                htmlFor="descricao"
-                className="text-sm font-semibold text-gray-900"
-              >
-                Descrição
-              </label>
-
-              <textarea
-                id="descricao"
-                value={descricao}
-                onChange={(event) =>
-                  setDescricao(event.target.value)
-                }
-                rows={4}
-                className="
-                  mt-2
-                  w-full
-                  resize-none
-                  rounded-xl
-                  border
-                  border-gray-300
-                  px-4
-                  py-3
-                  text-sm
-                  outline-none
-                  transition
-                  focus:border-gray-950
-                  focus:ring-1
-                  focus:ring-gray-950
-                "
-              />
-
-            </div>
-
-            {/* =========================
-                PREÇO + CATEGORIA
-            ========================== */}
-
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-
+              {/* NOME */}
               <div>
-
                 <label
-                  htmlFor="preco"
-                  className="text-sm font-semibold text-gray-900"
+                  htmlFor="nome"
+                  className="text-sm font-semibold text-[#604a39]"
                 >
-                  Preço
+                  Nome do produto
                 </label>
 
                 <input
-                  id="preco"
+                  id="nome"
                   type="text"
-                  inputMode="decimal"
-                  value={preco}
-                  onChange={(event) => {
-                    const valor =
-                      event.target.value;
-
-                    if (
-                      /^[0-9]*([,.][0-9]{0,2})?$/.test(
-                        valor
-                      )
-                    ) {
-                      setPreco(valor);
-                    }
-                  }}
-                  required
-                  placeholder="49,90"
-                  className="
-                    mt-2
-                    w-full
-                    rounded-xl
-                    border
-                    border-gray-300
-                    px-4
-                    py-3
-                    text-sm
-                    outline-none
-                    transition
-                    focus:border-gray-950
-                    focus:ring-1
-                    focus:ring-gray-950
-                  "
-                />
-
-                <p className="mt-2 text-xs text-gray-500">
-                  Digite o valor, por exemplo: 49,90
-                </p>
-
-              </div>
-
-              <div>
-
-                <label
-                  htmlFor="categoriaId"
-                  className="text-sm font-semibold text-gray-900"
-                >
-                  Categoria
-                </label>
-
-                <select
-                  id="categoriaId"
-                  value={categoriaId}
+                  value={nome}
                   onChange={(event) =>
-                    setCategoriaId(event.target.value)
+                    setNome(event.target.value)
                   }
                   required
-                  className="
-                    mt-2
-                    w-full
-                    rounded-xl
-                    border
-                    border-gray-300
-                    bg-white
-                    px-4
-                    py-3
-                    text-sm
-                    outline-none
-                    transition
-                    focus:border-gray-950
-                    focus:ring-1
-                    focus:ring-gray-950
-                  "
-                >
-
-                  <option value="">
-                    Selecione uma categoria
-                  </option>
-
-                  {categorias.map((categoria) => (
-                    <option
-                      key={categoria.id}
-                      value={categoria.id}
-                    >
-                      {categoria.nome}
-                    </option>
-                  ))}
-
-                </select>
-
+                  className="mt-2 w-full rounded-xl border border-[#e5d9ca] bg-white px-4 py-3.5 text-sm text-[#49382d] outline-none transition focus:border-[#a68b68] focus:ring-2 focus:ring-[#a68b68]/10"
+                />
               </div>
 
-            </div>
-
-            {/* =========================
-                STATUS DO PRODUTO
-            ========================== */}
-
-            <div className="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-5">
-
-              <div className="mb-4">
-
-                <p className="text-sm font-semibold text-gray-900">
-                  Status do produto
-                </p>
-
-                <p className="mt-1 text-xs text-gray-500">
-                  Defina como o produto será exibido na vitrine.
-                </p>
-
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-
-                {/* =========================
-                    DESTAQUE
-                ========================== */}
-
-                <label
-                  className={`
-                    flex
-                    cursor-pointer
-                    items-center
-                    gap-3
-                    rounded-xl
-                    border
-                    p-4
-                    transition
-                    ${
-                      destaque
-                        ? "border-gray-950 bg-white shadow-sm"
-                        : "border-gray-200 bg-white"
-                    }
-                  `}
-                >
-
-                  <input
-                    type="checkbox"
-                    checked={destaque}
-                    onChange={(event) =>
-                      setDestaque(event.target.checked)
-                    }
-                    className="
-                      h-5
-                      w-5
-                      rounded
-                      border-gray-300
-                      text-gray-950
-                      focus:ring-gray-950
-                    "
-                  />
-
-                  <div>
-
-                    <p className="text-sm font-semibold text-gray-900">
-                      ⭐ Produto em destaque
-                    </p>
-
-                    <p className="mt-1 text-xs text-gray-500">
-                      Exibir na seção de destaques.
-                    </p>
-
-                  </div>
-
-                </label>
-
-                {/* =========================
-                    ATIVO
-                ========================== */}
-
-                <label
-                  className={`
-                    flex
-                    cursor-pointer
-                    items-center
-                    gap-3
-                    rounded-xl
-                    border
-                    p-4
-                    transition
-                    ${
-                      ativo
-                        ? "border-green-300 bg-green-50"
-                        : "border-gray-200 bg-white"
-                    }
-                  `}
-                >
-
-                  <input
-                    type="checkbox"
-                    checked={ativo}
-                    onChange={(event) =>
-                      setAtivo(event.target.checked)
-                    }
-                    className="
-                      h-5
-                      w-5
-                      rounded
-                      border-gray-300
-                      text-green-600
-                      focus:ring-green-500
-                    "
-                  />
-
-                  <div>
-
-                    <p className="text-sm font-semibold text-gray-900">
-                      {ativo
-                        ? "🟢 Produto ativo"
-                        : "⚪ Produto inativo"}
-                    </p>
-
-                    <p className="mt-1 text-xs text-gray-500">
-                      {ativo
-                        ? "Produto disponível na vitrine."
-                        : "Produto oculto da vitrine."}
-                    </p>
-
-                  </div>
-
-                </label>
-
-              </div>
-
-            </div>
-
-            {/* =========================
-                IMAGEM ATUAL
-            ========================== */}
-
-            {imagemAtual && (
+              {/* DESCRIÇÃO */}
               <div className="mt-6">
+                <label
+                  htmlFor="descricao"
+                  className="text-sm font-semibold text-[#604a39]"
+                >
+                  Descrição
+                </label>
 
-                <p className="text-sm font-semibold text-gray-900">
-                  Imagem atual
-                </p>
+                <textarea
+                  id="descricao"
+                  value={descricao}
+                  onChange={(event) =>
+                    setDescricao(event.target.value)
+                  }
+                  rows={4}
+                  className="mt-2 w-full resize-none rounded-xl border border-[#e5d9ca] bg-white px-4 py-3.5 text-sm leading-6 text-[#49382d] outline-none transition focus:border-[#a68b68] focus:ring-2 focus:ring-[#a68b68]/10"
+                />
+              </div>
 
-                <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+              {/* PREÇO E CATEGORIA */}
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="preco"
+                    className="text-sm font-semibold text-[#604a39]"
+                  >
+                    Preço
+                  </label>
 
-                  <img
-                    src={`http://localhost:3001${imagemAtual}`}
-                    alt={nome}
-                    className="h-56 w-full object-contain"
-                  />
+                  <div className="relative mt-2">
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#a68b68]">
+                      R$
+                    </span>
 
+                    <input
+                      id="preco"
+                      type="text"
+                      inputMode="decimal"
+                      value={preco}
+                      onChange={(event) => {
+                        const valor = event.target.value;
+
+                        if (
+                          /^[0-9]*([,.][0-9]{0,2})?$/.test(
+                            valor
+                          )
+                        ) {
+                          setPreco(valor);
+                        }
+                      }}
+                      required
+                      placeholder="49,90"
+                      className="w-full rounded-xl border border-[#e5d9ca] bg-white py-3.5 pl-12 pr-4 text-sm text-[#49382d] outline-none transition placeholder:text-[#b4a79a] focus:border-[#a68b68] focus:ring-2 focus:ring-[#a68b68]/10"
+                    />
+                  </div>
+
+                  <p className="mt-2 text-xs text-[#a39486]">
+                    Informe o valor em reais.
+                  </p>
                 </div>
 
+                <div>
+                  <label
+                    htmlFor="categoriaId"
+                    className="text-sm font-semibold text-[#604a39]"
+                  >
+                    Categoria
+                  </label>
+
+                  <select
+                    id="categoriaId"
+                    value={categoriaId}
+                    onChange={(event) =>
+                      setCategoriaId(event.target.value)
+                    }
+                    required
+                    className="mt-2 w-full rounded-xl border border-[#e5d9ca] bg-white px-4 py-3.5 text-sm text-[#49382d] outline-none transition focus:border-[#a68b68] focus:ring-2 focus:ring-[#a68b68]/10"
+                  >
+                    <option value="">
+                      Selecione uma categoria
+                    </option>
+
+                    {categorias.map((categoria) => (
+                      <option
+                        key={categoria.id}
+                        value={categoria.id}
+                      >
+                        {categoria.nome}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            )}
 
-            {/* =========================
-                NOVA IMAGEM
-            ========================== */}
+              {/* IMAGEM ATUAL */}
+              {imagemAtual && (
+                <div className="mt-10 border-t border-[#eee5da] pt-9">
+                  <div className="mb-6">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a68b68]">
+                      02 — Imagem
+                    </span>
 
-            <div className="mt-6">
+                    <h3 className="mt-2 text-xl font-semibold text-[#49382d]">
+                      Imagem atual
+                    </h3>
 
-              <label
-                htmlFor="imagem"
-                className="text-sm font-semibold text-gray-900"
-              >
-                Nova imagem
-              </label>
+                    <p className="mt-1 text-sm text-[#918174]">
+                      Esta é a fotografia atualmente cadastrada.
+                    </p>
+                  </div>
 
-              <input
-                id="imagem"
-                type="file"
-                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                onChange={(event) => {
-
-                  const arquivo =
-                    event.target.files?.[0] || null;
-
-                  if (
-                    arquivo &&
-                    arquivo.size > 5 * 1024 * 1024
-                  ) {
-                    setMensagem(
-                      "A imagem deve ter no máximo 5 MB."
-                    );
-
-                    setNovaImagem(null);
-                    event.target.value = "";
-
-                    return;
-                  }
-
-                  setMensagem("");
-                  setNovaImagem(arquivo);
-                }}
-                className="
-                  mt-2
-                  block
-                  w-full
-                  cursor-pointer
-                  rounded-xl
-                  border
-                  border-gray-300
-                  bg-white
-                  px-4
-                  py-3
-                  text-sm
-                  text-gray-700
-                  outline-none
-                  transition
-                  file:mr-4
-                  file:rounded-full
-                  file:border-0
-                  file:bg-gray-950
-                  file:px-4
-                  file:py-2
-                  file:text-sm
-                  file:font-semibold
-                  file:text-white
-                  hover:file:bg-gray-800
-                  focus:border-gray-950
-                  focus:ring-1
-                  focus:ring-gray-950
-                "
-              />
-
-              {novaImagem && (
-                <p className="mt-2 text-sm text-gray-600">
-                  Nova imagem selecionada:{" "}
-
-                  <span className="font-semibold text-gray-900">
-                    {novaImagem.name}
-                  </span>
-                </p>
+                  <div className="overflow-hidden rounded-2xl border border-[#e9dfd1] bg-[#faf7f1] p-4">
+                    <div className="flex min-h-56 items-center justify-center">
+                      <img
+                        src={`http://localhost:3001${imagemAtual}`}
+                        alt={nome}
+                        className="max-h-72 w-full object-contain"
+                      />
+                    </div>
+                  </div>
+                </div>
               )}
 
-              <p className="mt-2 text-xs text-gray-500">
-                Deixe vazio para manter a imagem atual.
-                JPG, JPEG, PNG ou WEBP. Máximo: 5 MB.
-              </p>
+              {/* NOVA IMAGEM */}
+              <div className="mt-8">
+                <label
+                  htmlFor="imagem"
+                  className="text-sm font-semibold text-[#604a39]"
+                >
+                  Substituir imagem
+                </label>
 
-            </div>
+                <label
+                  htmlFor="imagem"
+                  className="mt-3 block cursor-pointer rounded-2xl border border-dashed border-[#cbb89f] bg-[#faf7f1] p-6 text-center transition hover:border-[#a68b68] hover:bg-[#f7f1e8] sm:p-8"
+                >
+                  <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#e6d8c5] bg-white text-xl text-[#a68b68]">
+                    ↑
+                  </span>
 
-            {/* =========================
-                MENSAGEM
-            ========================== */}
+                  <span className="mt-4 block text-sm font-semibold text-[#604a39]">
+                    {novaImagem
+                      ? "Nova imagem selecionada"
+                      : "Escolher uma nova imagem"}
+                  </span>
 
-            {mensagem && (
-              <div
-                className={`
-                  mt-6
-                  rounded-xl
-                  border
-                  px-4
-                  py-3
-                  text-sm
-                  ${
-                    sucesso
-                      ? "border-green-200 bg-green-50 text-green-700"
-                      : "border-gray-200 bg-gray-50 text-gray-700"
-                  }
-                `}
-              >
-                {mensagem}
+                  <span className="mt-2 block text-xs leading-5 text-[#9b8b7c]">
+                    {novaImagem
+                      ? novaImagem.name
+                      : "Clique para selecionar uma fotografia do seu computador."}
+                  </span>
+
+                  <span className="mt-3 inline-block rounded-full border border-[#e5d9ca] bg-white px-4 py-2 text-xs font-semibold text-[#80684e]">
+                    {novaImagem
+                      ? "Alterar arquivo selecionado"
+                      : "Selecionar arquivo"}
+                  </span>
+
+                  <input
+                    id="imagem"
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    onChange={(event) => {
+                      const arquivo =
+                        event.target.files?.[0] || null;
+
+                      if (
+                        arquivo &&
+                        arquivo.size > 5 * 1024 * 1024
+                      ) {
+                        setMensagem(
+                          "A imagem deve ter no máximo 5 MB."
+                        );
+
+                        setNovaImagem(null);
+                        event.target.value = "";
+
+                        return;
+                      }
+
+                      setMensagem("");
+                      setNovaImagem(arquivo);
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+
+                <p className="mt-3 text-xs text-[#a39486]">
+                  Deixe vazio para manter a imagem atual.
+                  Formatos JPG, JPEG, PNG ou WEBP. Máximo: 5 MB.
+                </p>
               </div>
-            )}
 
-            {/* =========================
-                AÇÕES
-            ========================== */}
+              {/* CONFIGURAÇÕES */}
+              <div className="mt-10 border-t border-[#eee5da] pt-9">
+                <div className="mb-6">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a68b68]">
+                    03 — Exibição
+                  </span>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <h3 className="mt-2 text-xl font-semibold text-[#49382d]">
+                    Configurações do produto
+                  </h3>
 
-              <button
-                type="submit"
-                disabled={salvando}
-                className="
-                  inline-flex
-                  flex-1
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-gray-950
-                  px-6
-                  py-3
-                  text-sm
-                  font-semibold
-                  text-white
-                  transition
-                  hover:bg-gray-800
-                  disabled:cursor-not-allowed
-                  disabled:opacity-50
-                "
-              >
-                {salvando
-                  ? "Salvando..."
-                  : "Salvar alterações"}
-              </button>
+                  <p className="mt-1 text-sm text-[#918174]">
+                    Defina como o produto será apresentado na vitrine.
+                  </p>
+                </div>
 
-              <Link
-                href="/admin"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-gray-300
-                  bg-white
-                  px-6
-                  py-3
-                  text-sm
-                  font-semibold
-                  text-gray-800
-                  transition
-                  hover:border-gray-950
-                  hover:bg-gray-50
-                "
-              >
-                Cancelar
-              </Link>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {/* DESTAQUE */}
+                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#e9dfd1] bg-white p-5 transition hover:border-[#b89a70]">
+                    <input
+                      type="checkbox"
+                      checked={destaque}
+                      onChange={(event) =>
+                        setDestaque(event.target.checked)
+                      }
+                      className="mt-1 h-4 w-4 cursor-pointer accent-[#806348]"
+                    />
 
+                    <span>
+                      <span className="block text-sm font-semibold text-[#604a39]">
+                        Produto em destaque
+                      </span>
+
+                      <span className="mt-2 block text-xs leading-5 text-[#968779]">
+                        Exibir na seção de produtos em destaque
+                        da página principal.
+                      </span>
+                    </span>
+                  </label>
+
+                  {/* ATIVO */}
+                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#e9dfd1] bg-white p-5 transition hover:border-[#b89a70]">
+                    <input
+                      type="checkbox"
+                      checked={ativo}
+                      onChange={(event) =>
+                        setAtivo(event.target.checked)
+                      }
+                      className="mt-1 h-4 w-4 cursor-pointer accent-[#806348]"
+                    />
+
+                    <span>
+                      <span className="block text-sm font-semibold text-[#604a39]">
+                        {ativo
+                          ? "Produto ativo"
+                          : "Produto inativo"}
+                      </span>
+
+                      <span className="mt-2 block text-xs leading-5 text-[#968779]">
+                        {ativo
+                          ? "Produto disponível na vitrine."
+                          : "Produto oculto da vitrine."}
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* MENSAGEM */}
+              {mensagem && (
+                <div
+                  className={`mt-8 rounded-xl border px-5 py-4 text-sm leading-6 ${
+                    sucesso
+                      ? "border-[#c9ddc8] bg-[#f1f7ef] text-[#476b45]"
+                      : "border-[#e8d6c5] bg-[#faf3ed] text-[#805c43]"
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {mensagem}
+                </div>
+              )}
+
+              {/* AÇÕES */}
+              <div className="mt-9 flex flex-col gap-3 border-t border-[#eee5da] pt-7 sm:flex-row">
+                <button
+                  type="submit"
+                  disabled={salvando}
+                  className="inline-flex flex-1 items-center justify-center rounded-full bg-[#594333] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#73563e] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {salvando
+                    ? "Salvando alterações..."
+                    : "Salvar alterações"}
+                </button>
+
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center justify-center rounded-full border border-[#d8c8b4] bg-white px-7 py-3.5 text-sm font-semibold text-[#604a39] transition hover:border-[#a68b68] hover:bg-[#f8f3eb]"
+                >
+                  Cancelar
+                </Link>
+              </div>
             </div>
-
           </form>
 
+          <p className="mt-6 text-center text-xs leading-6 text-[#a39486]">
+            As alterações serão refletidas na vitrine após a
+            atualização do produto.
+          </p>
         </div>
-
       </section>
 
-      {/* =========================
-          FOOTER
-      ========================== */}
-
-      <footer className="border-t border-gray-200 bg-white px-6 py-6">
-
+      {/* FOOTER */}
+      <footer className="border-t border-[#e9dfd1] bg-[#fffdf9] px-5 py-7 sm:px-8">
         <div className="mx-auto max-w-7xl text-center">
-
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#88796d]">
             AW Showcase — Painel Administrativo
           </p>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-[#88796d]">
             Desenvolvido por{" "}
-
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-[#604a39]">
               AW TECHNOLOGY
             </span>
           </p>
-
         </div>
-
       </footer>
-
     </main>
   );
 }

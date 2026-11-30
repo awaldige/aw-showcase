@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 
@@ -6,8 +6,10 @@ export default function AdminLogout() {
   const router = useRouter();
 
   function handleLogout() {
+    sessionStorage.removeItem("aw_admin_token");
     sessionStorage.removeItem("aw_admin_auth");
-    router.push("/admin/login");
+
+    router.replace("/admin/login");
   }
 
   return (

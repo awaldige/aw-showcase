@@ -1,15 +1,17 @@
-const express = require('express');
+﻿const express = require("express");
 const router = express.Router();
 
 const {
   listarCategorias,
-  criarCategoria
-} = require('../controllers/categoria.controller');
+  criarCategoria,
+} = require("../controllers/categoria.controller");
 
+const autenticarAdmin = require("../middlewares/autenticarAdmin");
 
-router.get('/', listarCategorias);
+// Consulta pública
+router.get("/", listarCategorias);
 
-router.post('/', criarCategoria);
-
+// Cadastro exclusivo do administrador
+router.post("/", autenticarAdmin, criarCategoria);
 
 module.exports = router;
